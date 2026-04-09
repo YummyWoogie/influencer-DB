@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Influencer {
+  id              String   @id @default(cuid())
+  name            String
+  platform        String?
+  followers       String?
+  engagement      String?
+  category        String?
+  contact         String?
+  email           String?
+  phone           String?
+  fee             String?
+  description     String?
+  additionalInfo  String?
+  sourceFileName  String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model UploadSession {
+  id             String   @id @default(cuid())
+  fileName       String
+  fileType       String
+  status         String   @default("pending")
+  parsedData     String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
